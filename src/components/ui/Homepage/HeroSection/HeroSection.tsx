@@ -33,7 +33,7 @@ const HeroSection: React.FC = () => {
         </div>
 
         <div className="flex-1 flex justify-center items-start relative mt-10 lg:mt-0 p-1">
-          <div className="absolute -top-8 left-74 w-24 h-24">
+          <div className="absolute -top-8 left-64 w-24 h-24">
             <Image
               src={assets.svgs.arrow}
               width={100}
@@ -61,7 +61,7 @@ const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="absolute top-[260px] left-[220px]">
+          <div className="absolute top-[260px] left-[180px]">
             <Image
               src={assets.images.doctor3}
               width={240}
@@ -70,7 +70,7 @@ const HeroSection: React.FC = () => {
             />
           </div>
 
-          <div className="absolute bottom-[-16px] right-16 -z-10">
+          <div className="absolute -bottom-8 right-10 -z-10">
             <Image
               src={assets.images.stethoscope}
               width={180}

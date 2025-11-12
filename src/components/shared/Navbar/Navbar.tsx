@@ -8,8 +8,8 @@ const Navbar = () => {
     ssr: false,
   });
   return (
-    <Container>
-      <nav className="w-full  py-4  flex items-center justify-between">
+    <Container className="sticky top-0 z-10 bg-white">
+      <nav className="w-full  py-4  flex items-center justify-between ">
         <Link href="/">
           <p className="text-3xl font-bold ">
             Health<span className="text-[#0E82FD]">Care</span>
