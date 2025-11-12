@@ -16,7 +16,7 @@ const LoginPage = () => {
   const router = useRouter();
 
   const handleLogin = async (values: FieldValues) => {
-    console.log(values);
+    // console.log(values);
     try {
       const res = await loginUser(values);
       if (res?.data?.accessToken) {
