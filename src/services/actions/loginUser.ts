@@ -1,6 +1,8 @@
 "use server";
 
-import { FormValues } from "@/app/login/page";
+import { FormValues } from "@/src/app/login/page";
+
+
 
 export const loginUser = async (data: FormValues) => {
   const res = await fetch(

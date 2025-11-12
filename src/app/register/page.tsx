@@ -9,6 +9,8 @@ import { registerPatient } from "../../services/actions/registerPatients";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Button from "@/src/components/ui/Button/Button";
+import { loginUser } from "@/src/services/actions/loginUser";
+import { storeUserInfo } from "@/src/services/auth.services";
 
 interface IPatientData {
   name: string;
@@ -33,12 +35,21 @@ const RegisterPage = () => {
 
   const onSubmit: SubmitHandler<IPatientRegisterFormData> = async (values) => {
     const data = modifyPayload(values);
+    // console.log (data);
     try {
       const res = await registerPatient(data);
       console.log(res);
       if (res?.data?.id) {
         toast.success(res?.message);
-        router.push("/login");
+
+        const result = await loginUser({
+          password: values.password,
+          email: values.patient.email,
+        });
+        if (result?.data?.accessToken) {
+          storeUserInfo({ accessToken: result?.data?.accessToken });
+          router.push("/");
+        }
       }
     } catch (err: any) {
       console.error(err.message);

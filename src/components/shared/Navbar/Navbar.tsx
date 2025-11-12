@@ -1,12 +1,19 @@
-"use client"
+"use client";
 import Link from "next/link";
 import Button from "../../ui/Button/Button";
 import { Container } from "../../ui/Container/Container";
 import { getUserInfo } from "@/src/services/auth.services";
+import { removeUser } from "../../../services/auth.services";
+import { useRouter } from "next/navigation";
 
 const Navbar = () => {
+  const router =useRouter()
   const userInfo = getUserInfo();
   // console.log (userInfo);
+  const handleLogOut = () => {
+    removeUser();
+    router.refresh()
+  };
   return (
     <Container>
       <nav className="w-full  py-4  flex items-center justify-between">
@@ -50,7 +57,9 @@ const Navbar = () => {
         </div>
         <div>
           {userInfo?.userId ? (
-            <Button variant="danger">Log out</Button>
+            <Button variant="danger" onClick={() => handleLogOut()}>
+              Log out
+            </Button>
           ) : (
             <Link href="/login">
               <Button>Log in</Button>

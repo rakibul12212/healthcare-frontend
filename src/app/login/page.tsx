@@ -7,6 +7,8 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { loginUser } from "../../services/actions/loginUser";
 import { storeUserInfo } from "../../services/auth.services";
 import Button from "@/src/components/ui/Button/Button";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export type FormValues = {
   email: string;
@@ -14,6 +16,7 @@ export type FormValues = {
 };
 
 const LoginPage = () => {
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -26,7 +29,9 @@ const LoginPage = () => {
     try {
       const res = await loginUser(values);
       if (res?.data?.accessToken) {
+        toast.success(res?.message);
         storeUserInfo({ accessToken: res?.data?.accessToken });
+        router.push("/");
       }
     } catch (err: any) {
       console.error(err.message);
