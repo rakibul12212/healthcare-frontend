@@ -27,7 +27,7 @@ const RegisterPage = () => {
   const {
     register,
     handleSubmit,
-    
+
     formState: { errors },
   } = useForm<IPatientRegisterFormData>();
 
@@ -35,12 +35,12 @@ const RegisterPage = () => {
     const data = modifyPayload(values);
     try {
       const res = await registerPatient(data);
-       console.log (res);
+      console.log(res);
       if (res?.data?.id) {
         toast.success(res?.message);
         router.push("/login");
       }
-    } catch (err:any) {
+    } catch (err: any) {
       console.error(err.message);
     }
   };
@@ -93,13 +93,9 @@ const RegisterPage = () => {
             />
           </div>
 
-          {/* <button
-            type="submit"
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-md mt-4 transition"
-          >
+          <Button fullWidth type="submit">
             REGISTER
-          </button> */}
-          <Button type="submit">REGISTER</Button>
+          </Button>
         </form>
 
         <p className="text-center text-gray-600 text-sm mt-4">

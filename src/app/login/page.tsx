@@ -76,8 +76,9 @@ const LoginPage = () => {
             </Link>
           </div>
 
-          
-          <Button type="submit">LOGIN</Button>
+          <Button fullWidth type="submit">
+            LOGIN
+          </Button>
         </form>
 
         <p className="text-center text-gray-600 text-sm mt-4">
