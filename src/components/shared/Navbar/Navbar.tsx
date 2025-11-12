@@ -1,19 +1,12 @@
 "use client";
 import Link from "next/link";
-import Button from "../../ui/Button/Button";
 import { Container } from "../../ui/Container/Container";
-import { getUserInfo } from "@/src/services/auth.services";
-import { removeUser } from "../../../services/auth.services";
-import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 
 const Navbar = () => {
-  const router =useRouter()
-  const userInfo = getUserInfo();
-  // console.log (userInfo);
-  const handleLogOut = () => {
-    removeUser();
-    router.refresh()
-  };
+  const AuthButton = dynamic(() => import("../../ui/AuthButton/AuthButton"), {
+    ssr: false,
+  });
   return (
     <Container>
       <nav className="w-full  py-4  flex items-center justify-between">
@@ -55,7 +48,7 @@ const Navbar = () => {
             NGOs
           </Link>
         </div>
-        <div>
+        {/* <div>
           {userInfo?.userId ? (
             <Button variant="danger" onClick={() => handleLogOut()}>
               Log out
@@ -65,7 +58,8 @@ const Navbar = () => {
               <Button>Log in</Button>
             </Link>
           )}
-        </div>
+        </div> */}
+        <AuthButton />
       </nav>
     </Container>
   );
